@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Trading Championship - Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+  <header>
+    <h1>📈 Trading Championship 2027</h1>
+    <p>Bull vs Bear Battle · Register to compete</p>
+  </header>
+
+  <div id="formPage">
+    <div class="counter">👥 Members Registered: <span id="count">0</span></div>
+
+    <form id="regForm" novalidate>
+      <fieldset>
+        <legend>Personal Details</legend>
+        <div class="grid">
+          <div class="full">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your full name" pattern=".*\S.*" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+          <div>
+            <label for="phone">Contact Number</label>
+            <input type="tel" id="phone" placeholder="10-digit mobile" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a 10-digit Indian mobile number" required>
+          </div>
+          <div>
+            <label for="dob">Date of Birth (18+)</label>
+            <input type="date" id="dob" required>
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="Your city" pattern=".*\S.*" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Trading Profile</legend>
+        <div class="grid">
+          <div>
+            <label for="category">Competition Category</label>
+            <select id="category" required>
+              <option value="">Select</option>
+              <option>Equity (Stocks)</option>
+              <option>Futures &amp; Options</option>
+              <option>Forex (Simulated)</option>
+              <option>Commodities</option>
+              <option>Crypto (Simulated)</option>
+            </select>
+          </div>
+          <div>
+            <label for="level">Experience Level</label>
+            <select id="level" required>
+              <option value="">Select</option>
+              <option>Beginner (under 1 year)</option>
+              <option>Intermediate (1-3 years)</option>
+              <option>Professional (3+ years)</option>
+            </select>
+          </div>
+          <div>
+            <label for="style">Trading Style</label>
+            <select id="style" required>
+              <option value="">Select</option>
+              <option>Scalping</option>
+              <option>Day Trading</option>
+              <option>Swing Trading</option>
+              <option>Position Trading</option>
+              <option>Algorithmic Trading</option>
+            </select>
+          </div>
+          <div>
+            <label for="capital">Virtual Starting Capital</label>
+            <select id="capital" required>
+              <option value="">Select</option>
+              <option>₹1,00,000</option>
+              <option>₹5,00,000</option>
+              <option>₹10,00,000</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="team">Trader Nickname (shown on leaderboard)</label>
+            <input type="text" id="team" placeholder="e.g. BullRider" maxlength="20" pattern=".*\S.*" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <label class="check">
+        <input type="checkbox" required>
+        I accept the competition rules and risk disclaimer.
+      </label>
+
+      <div class="buttons">
+        <button type="button" id="regBtn">Register Now</button>
+        <button type="reset" id="resetBtn">Reset</button>
+      </div>
+      <p id="error" role="alert"></p>
+    </form>
+  </div>
+
+  <!-- Success page (hidden until registration) -->
+  <div id="successPage" hidden>
+    <div class="tick">✅</div>
+    <h2>Registered Successfully!</h2>
+    <div class="code">Your Registration Code<strong id="code"></strong></div>
+    <div id="details"></div>
+    <button type="button" id="backBtn">Back to Registration</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
